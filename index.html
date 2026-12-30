@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071c17">
+  <meta name="description" content="Новогодний футбольный квест «Кубок Деда Мороза»: 5 матчей, мини-игры и подарок.">
+  <title>Кубок Деда Мороза — новогодний квест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="presentation">
+            <circle cx="32" cy="32" r="29" fill="#fff7e6" stroke="#f6c453" stroke-width="3"/>
+            <path d="M32 17.5l11.5 8.4-4.4 13.6H24.9l-4.4-13.6L32 17.5z" fill="#0c2b24"/>
+            <path d="M20.5 25.9l-8.2 2.6M43.5 25.9l8.2 2.6M24.9 39.5l-5.1 7.8M39.1 39.5l5.1 7.8M32 39.5V52" fill="none" stroke="#0c2b24" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M32 7.5v6M32 50.5v6M10.5 19l4.6 3M48.9 42l4.6 3M53.5 19l-4.6 3M15.1 42l-4.6 3" fill="none" stroke="#e63946" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Кубок Деда Мороза</span>
+          <span class="brand-sub">новогодний квест • 5 матчей</span>
+        </span>
+      </div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Выключить звук" aria-pressed="true" title="Звук">🔊</button>
+    </header>
+
+    <section class="progress" id="progress" aria-label="Прогресс квеста"></section>
+
+    <main class="app-main" id="app"></main>
+
+    <footer class="site-footer">
+      <p>Сделано с любовью для самой лучшей сестры <span class="footer-heart" aria-hidden="true">♥</span></p>
+      <button class="reset-dot" id="reset-dot" type="button" aria-label="Скрытая кнопка сброса прогресса: нажми пять раз">❄</button>
+    </footer>
+  </div>
+
+  <div class="modal" id="reset-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-desc">
+      <div class="modal-icon" aria-hidden="true">🧹</div>
+      <h2 id="reset-title">Сбросить прогресс?</h2>
+      <p id="reset-desc">Квест начнётся заново, с первого матча. Это пригодится для проверки.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="reset-cancel" type="button">Отмена</button>
+        <button class="btn btn-danger" id="reset-confirm" type="button">Сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Для прохождения квеста включи JavaScript в браузере.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
